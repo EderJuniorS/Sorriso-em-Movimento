@@ -1,26 +1,446 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* =========================================================
+   Sorriso em Movimento — Design System v2.0
+   Aurora UI + Editorial Grid / Magazine Fusion
+   Ref: design-system/MASTER.md
+   ========================================================= */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* ---------- Bone (off-white editorial surfaces) ---------- */
+  --color-bone-50: #fafaf8;
+  --color-bone-100: #f5f4f0;
+  --color-bone-200: #ecebe5;
+  --color-bone-300: #dcd9cf;
+  --color-bone-400: #c0bcb0;
+
+  /* ---------- Ink (text editorial) ---------- */
+  --color-ink-900: #0b0f1a;
+  --color-ink-800: #161b29;
+  --color-ink-700: #1f2937;
+  --color-ink-600: #334155;
+  --color-ink-500: #475569;
+  --color-ink-400: #64748b;
+  --color-ink-300: #94a3b8;
+  --color-ink-200: #cbd5e1;
+
+  /* ---------- Night (deep contrast blocks) ---------- */
+  --color-night-950: #022C22;
+  --color-night-900: #0a1628;
+  --color-night-800: #142847;
+  --color-night-700: #1e3a5f;
+  --color-night-600: #2a4d7a;
+
+  /* ---------- Forest (alternative deep) ---------- */
+  --color-forest-950: #051f14;
+  --color-forest-900: #0a2e1f;
+  --color-forest-800: #14532d;
+
+  /* ---------- Aurora accents ---------- */
+  --color-aurora-mint: #5eead4;
+  --color-aurora-emerald: #10b981;
+  --color-aurora-forest: #059669;
+  --color-aurora-cyan: #06b6d4;
+  --color-aurora-violet: #8b5cf6;
+
+  /* ---------- Semantic (mapped to brand) ---------- */
+  --color-background: var(--color-bone-50);
+  --color-foreground: var(--color-ink-900);
+  --color-card: var(--color-bone-50);
+  --color-card-foreground: var(--color-ink-900);
+  --color-popover: var(--color-bone-50);
+  --color-popover-foreground: var(--color-ink-900);
+  --color-primary: var(--color-ink-900);
+  --color-primary-foreground: var(--color-bone-50);
+  --color-secondary: var(--color-bone-100);
+  --color-secondary-foreground: var(--color-ink-900);
+  --color-muted: var(--color-bone-100);
+  --color-muted-foreground: var(--color-ink-500);
+  --color-accent: var(--color-aurora-emerald);
+  --color-accent-foreground: var(--color-ink-900);
+  --color-success: var(--color-aurora-mint);
+  --color-destructive: #dc2626;
+  --color-border: var(--color-bone-200);
+  --color-input: var(--color-bone-200);
+  --color-ring: var(--color-ink-900);
+
+  /* ---------- Tipografia v2.0 ---------- */
+  --font-sans: var(--font-instrument);
+  --font-display: var(--font-fraunces);
+  --font-mono: var(--font-jetbrains);
+  --font-serif: var(--font-fraunces);
+
+  /* ---------- Radius editorial (mais generoso) ---------- */
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+
+  /* ---------- Shadows editoriais (sutis) ---------- */
+  --shadow-paper: 0 1px 0 0 rgb(11 15 26 / 0.04);
+  --shadow-leaf: 0 8px 24px -8px rgb(11 15 26 / 0.08), 0 2px 4px -2px rgb(11 15 26 / 0.04);
+  --shadow-aurora: 0 24px 64px -16px rgb(94 234 212 / 0.18), 0 8px 16px -8px rgb(11 15 26 / 0.10);
+  --shadow-night: 0 24px 64px -16px rgb(5 11 23 / 0.4);
+  --shadow-inset: inset 0 1px 0 0 rgb(255 255 255 / 0.4);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* =========================================================
+   Base
+   ========================================================= */
+* {
+  border-color: var(--color-border);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "ss01", "cv11";
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bone-50);
+  color: var(--color-ink-900);
+  font-family: var(--font-sans), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* =========================================================
+   Tipografia editorial — Fraunces como Display
+   Eixos: SOFT (0=sharp, 100=super soft), opsz, wght
+   ========================================================= */
+.font-display {
+  font-family: var(--font-display), var(--font-serif), Georgia, serif;
+  font-feature-settings: "ss01", "liga", "dlig";
+  font-variation-settings: "opsz" 144, "SOFT" 0, "wght" 400;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+}
+
+.font-display-soft {
+  font-variation-settings: "opsz" 144, "SOFT" 50, "wght" 400;
+}
+
+.font-display-extra-soft {
+  font-variation-settings: "opsz" 144, "SOFT" 100, "wght" 350;
+}
+
+.font-display-tight {
+  font-variation-settings: "opsz" 14, "SOFT" 30, "wght" 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.font-display-italic {
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "SOFT" 80, "wght" 380;
+  letter-spacing: -0.02em;
+}
+
+.font-numeric {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum", "lnum", "ss01";
+  font-family: var(--font-display), serif;
+  font-variation-settings: "opsz" 144, "SOFT" 0, "wght" 380;
+}
+
+/* Headings usam display by default */
+h1, h2, h3 {
+  font-family: var(--font-display), serif;
+  font-variation-settings: "opsz" 144, "SOFT" 20, "wght" 400;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+h4, h5, h6 {
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+h1 { font-variation-settings: "opsz" 144, "SOFT" 30, "wght" 380; }
+h2 { font-variation-settings: "opsz" 96, "SOFT" 25, "wght" 400; }
+h3 { font-variation-settings: "opsz" 36, "SOFT" 20, "wght" 500; }
+
+/* =========================================================
+   Foco visivel e acessivel (WCAG)
+   ========================================================= */
+:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--color-ink-900);
+  color: var(--color-bone-50);
+}
+
+/* Scrollbar customizada — verde oficial da marca, mais fina */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgb(16 185 129 / 0.30);
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: rgb(16 185 129 / 0.55); }
+
+/* Firefox */
+* { scrollbar-width: thin; scrollbar-color: rgb(16 185 129 / 0.30) transparent; }
+
+/* =========================================================
+   Editorial utilities
+   ========================================================= */
+
+/* Hairline (linha fina editorial) */
+.hairline {
+  height: 1px;
+  background: var(--color-ink-900);
+  opacity: 0.12;
+}
+.hairline-strong { opacity: 0.3; }
+
+/* Texto vertical (estilo magazine) */
+.vertical-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-orientation: mixed;
+}
+
+/* Captions editoriais (estilo foto legenda) */
+.editorial-caption {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ink-500);
+  font-weight: 500;
+}
+
+.editorial-eyebrow {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-ink-500);
+  font-weight: 500;
+}
+
+/* Section number (estilo numero de pagina) */
+.editorial-section-number {
+  font-family: var(--font-display), serif;
+  font-variation-settings: "opsz" 144, "SOFT" 0, "wght" 300;
+  font-size: clamp(4rem, 12vw, 12rem);
+  line-height: 0.85;
+  color: var(--color-ink-900);
+  letter-spacing: -0.05em;
+}
+
+/* Display massive (headline do hero) */
+.display-massive {
+  font-family: var(--font-display), serif;
+  font-variation-settings: "opsz" 144, "SOFT" 30, "wght" 380;
+  font-size: clamp(3.5rem, 11vw, 10rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+/* Display large (sub-headlines editoriais) */
+.display-large {
+  font-family: var(--font-display), serif;
+  font-variation-settings: "opsz" 96, "SOFT" 25, "wght" 400;
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.display-medium {
+  font-family: var(--font-display), serif;
+  font-variation-settings: "opsz" 48, "SOFT" 20, "wght" 500;
+  font-size: clamp(1.75rem, 3.5vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+/* =========================================================
+   Aurora backgrounds e noise overlays
+   ========================================================= */
+.bg-noise {
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 200px 200px;
+}
+
+.bg-noise-dark {
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.3 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 200px 200px;
+}
+
+/* Aurora mesh — gradiente fluido (Northern Lights) */
+.bg-aurora {
+  background:
+    radial-gradient(at 0% 0%, rgba(94, 234, 212, 0.25) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.20) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(6, 182, 212, 0.20) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.15) 0px, transparent 50%),
+    var(--color-bone-50);
+}
+
+.bg-aurora-night {
+  background:
+    radial-gradient(at 0% 0%, rgba(94, 234, 212, 0.18) 0px, transparent 45%),
+    radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.22) 0px, transparent 45%),
+    radial-gradient(at 50% 100%, rgba(6, 182, 212, 0.15) 0px, transparent 50%),
+    radial-gradient(at 80% 80%, rgba(5, 150, 105, 0.10) 0px, transparent 50%),
+    var(--color-night-950);
+}
+
+.bg-aurora-forest {
+  background:
+    radial-gradient(at 0% 0%, rgba(94, 234, 212, 0.18) 0px, transparent 45%),
+    radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.20) 0px, transparent 45%),
+    radial-gradient(at 50% 100%, rgba(6, 182, 212, 0.15) 0px, transparent 50%),
+    var(--color-forest-950);
+}
+
+/* Liquid glass — transparente com blur (Aurora UI) */
+.glass-aurora {
+  background: rgba(250, 250, 248, 0.6);
+  backdrop-filter: saturate(180%) blur(24px) brightness(1.05);
+  -webkit-backdrop-filter: saturate(180%) blur(24px) brightness(1.05);
+  border: 1px solid rgba(11, 15, 26, 0.06);
+}
+
+.glass-aurora-dark {
+  background: rgba(10, 22, 40, 0.45);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Gradient text (aurora) */
+.text-aurora {
+  background: linear-gradient(135deg, #5eead4 0%, #06b6d4 50%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 200% 200%;
+}
+
+.text-aurora-verdant {
+  background: linear-gradient(135deg, #059669 0%, #10b981 50%, #5eead4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-night-ink {
+  color: var(--color-night-950);
+}
+
+/* Editorial drop cap (primeira letra grande) */
+.drop-cap::first-letter {
+  font-family: var(--font-display), serif;
+  font-variation-settings: "opsz" 144, "SOFT" 30, "wght" 400;
+  font-size: 5em;
+  line-height: 0.85;
+  float: left;
+  margin: 0.1em 0.1em 0 0;
+  color: var(--color-ink-900);
+}
+
+/* =========================================================
+   Animacoes editoriais (sutis, longas, cinematograficas)
+   ========================================================= */
+@keyframes aurora-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(2%, -1%) scale(1.05); }
+  66% { transform: translate(-1%, 1%) scale(0.98); }
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes reveal-mask {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes drift-slow {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-1%, -1%); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(var(--orbit-radius)) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(var(--orbit-radius)) rotate(-360deg); }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes gradient-pan {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@layer utilities {
+  .animate-aurora { animation: aurora-drift 24s ease-in-out infinite; }
+  .animate-reveal { animation: reveal-up 0.9s cubic-bezier(0.21, 0.6, 0.35, 1) both; }
+  .animate-reveal-mask { animation: reveal-mask 1.1s cubic-bezier(0.7, 0, 0.3, 1) both; }
+  .animate-drift { animation: drift-slow 18s ease-in-out infinite; }
+  .animate-pulse-soft { animation: pulse-soft 3.2s ease-in-out infinite; }
+  .animate-orbit { animation: orbit linear infinite; }
+  .animate-marquee { animation: marquee 50s linear infinite; }
+  .animate-aurora-pan { animation: gradient-pan 12s ease infinite; background-size: 200% 200%; }
+
+  .stagger-1 { animation-delay: 0.08s; }
+  .stagger-2 { animation-delay: 0.16s; }
+  .stagger-3 { animation-delay: 0.24s; }
+  .stagger-4 { animation-delay: 0.32s; }
+  .stagger-5 { animation-delay: 0.40s; }
+
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+
+  .pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
+  .pt-safe { padding-top: max(env(safe-area-inset-top), 0px); }
+
+  /* Decorative offsets for asymmetric layouts */
+  .offset-y-2 { transform: translateY(0.5rem); }
+  .offset-y-4 { transform: translateY(1rem); }
+  .offset-y-8 { transform: translateY(2rem); }
+  .offset-y-12 { transform: translateY(3rem); }
+  .offset-y-16 { transform: translateY(4rem); }
+  .-offset-y-2 { transform: translateY(-0.5rem); }
+  .-offset-y-4 { transform: translateY(-1rem); }
+  .-offset-y-8 { transform: translateY(-2rem); }
+  .-offset-y-16 { transform: translateY(-4rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print { display: none !important; }
 }
