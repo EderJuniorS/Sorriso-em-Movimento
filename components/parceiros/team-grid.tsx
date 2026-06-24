@@ -2,15 +2,14 @@ import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { SectionHeader } from "@/components/shared/section-header";
 import { Reveal } from "@/components/shared/reveal";
-import { Mail, Sparkles } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "@/components/icons/social";
-import { cn } from "@/lib/utils";
+import { Sparkles } from "lucide-react";
+import { LinkedInIcon } from "@/components/icons/social";
 
 interface Member {
   nome: string;
   papel: string;
   bio: string;
-  initials: string;
+  image: string;
   linkedin?: string;
   github?: string;
   email?: string;
@@ -19,41 +18,41 @@ interface Member {
 
 const TEAM: Member[] = [
   {
-    nome: "Mariana Oliveira",
-    papel: "CEO & Co-fundadora",
-    bio: "Odontopediatra, 8 anos de atuacao em saude publica. Mestre em Saude Coletiva pela USP-RP.",
-    initials: "MO",
-    linkedin: "#",
+    nome: "Caleandra Santos",
+    papel: "CEO & LÍDER",
+    bio: "Visionária por trás do modelo de negócio, responsável pela estratégia global e por garantir a expansão escalável do impacto social nas escolas.",
+    image: "/image/Caleandra.jpeg",
+    linkedin: "https://www.linkedin.com/in/caleandra-santos-5b7b18339/",
     email: "#",
-    destaque: "Lideranca clinica",
+    destaque: "Liderança & estratégia",
   },
   {
-    nome: "Rafael Teixeira",
-    papel: "CTO & Co-fundador",
-    bio: "Engenheiro de software, ex-olist. Especialista em produtos digitais de saude (LGPD, RDC).",
-    initials: "RT",
-    linkedin: "#",
+    nome: "Éder Junior",
+    papel: "CO-FUNDADOR & PROGRAMADOR",
+    bio: "Arquiteto da plataforma tecnológica, garantindo escalabilidade, segurança de dados em nuvem e uma experiência digital sem atritos.",
+    image: "/image/Eder.jpeg",
+    linkedin: "https://www.linkedin.com/in/ederjuniormatossilva/",
     github: "#",
     email: "#",
     destaque: "Plataforma & dados",
   },
   {
-    nome: "Beatriz Lima",
-    papel: "COO & Co-fundadora",
-    bio: "Administradora com foco em operacoes de impacto. Coordena a rede de voluntarios e escolas.",
-    initials: "BL",
-    linkedin: "#",
+    nome: "Jazmin Souza",
+    papel: "CO-FUNDADORA & MARKETING",
+    bio: "Estrategista de crescimento e marca, conectando a missão do projeto com o ecossistema de escolas, profissionais parceiros e investidores.",
+    image: "/image/Jazmin.jpeg",
+    linkedin: "https://www.linkedin.com/in/jazmin-maria-martins-de-sousa-24a061356/",
     email: "#",
-    destaque: "Operacoes & parcerias",
+    destaque: "Marketing & growth",
   },
   {
-    nome: "Prof. Dr. Carlos Souza",
-    papel: "Mentor · Unifran",
-    bio: "Coordenador de Odontologia da Unifran, supervisor clinico e orientador de pesquisa.",
-    initials: "CS",
-    linkedin: "#",
+    nome: "Alicya Alecrim",
+    papel: "CO-FUNDADORA & DESIGN",
+    bio: "Guardiã da experiência visual e UX, traduzindo o cuidado e o rigor clínico em uma interface digital premium, fluida e acessível.",
+    image: "/image/Alicya.jpeg",
+    linkedin: "https://www.linkedin.com/in/alicya-alecrim-68b10a352/",
     email: "#",
-    destaque: "Mentor academico",
+    destaque: "Design & UX",
   },
 ];
 
@@ -78,16 +77,13 @@ export function TeamGrid() {
           {TEAM.map((m, i) => (
             <Reveal key={m.nome} delay={i * 0.06}>
               <article className="group flex flex-col">
-                {/* Portrait — large typographic monogram as stand-in for photo */}
+                {/* Portrait — photo with editorial treatment */}
                 <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-ink-900/4">
-                  <span
-                    aria-hidden
-                    className="absolute inset-0 flex items-center justify-center select-none"
-                  >
-                    <span className="font-display text-[5rem] font-bold leading-none tracking-tight text-ink-900/8 sm:text-[6rem] lg:text-[7rem]">
-                      {m.initials}
-                    </span>
-                  </span>
+                  <img
+                    src={m.image}
+                    alt={m.nome}
+                    className="absolute inset-0 h-full w-full object-cover transition duration-500"
+                  />
 
                   {/* Destaque badge overlaid on portrait */}
                   {m.destaque ? (
@@ -109,7 +105,7 @@ export function TeamGrid() {
                   <p className="text-sm leading-relaxed text-ink-500/80">{m.bio}</p>
                 </div>
 
-                {/* Social — subtle */}
+                {/* Social — apenas LinkedIn */}
                 <div className="mt-4 flex items-center gap-2">
                   {m.linkedin ? (
                     <a
@@ -120,26 +116,6 @@ export function TeamGrid() {
                       className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-ink-900/8 text-ink-400 transition-colors hover:border-aurora-emerald/30 hover:text-aurora-emerald"
                     >
                       <LinkedInIcon className="h-3.5 w-3.5" />
-                    </a>
-                  ) : null}
-                  {m.github ? (
-                    <a
-                      href={m.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`GitHub de ${m.nome}`}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-ink-900/8 text-ink-400 transition-colors hover:border-aurora-emerald/30 hover:text-aurora-emerald"
-                    >
-                      <GitHubIcon className="h-3.5 w-3.5" />
-                    </a>
-                  ) : null}
-                  {m.email ? (
-                    <a
-                      href={`mailto:${m.email}`}
-                      aria-label={`E-mail para ${m.nome}`}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-ink-900/8 text-ink-400 transition-colors hover:border-aurora-emerald/30 hover:text-aurora-emerald"
-                    >
-                      <Mail className="h-3.5 w-3.5" />
                     </a>
                   ) : null}
                 </div>

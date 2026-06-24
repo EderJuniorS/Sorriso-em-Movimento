@@ -37,7 +37,9 @@
       "Read(//c/Users/ederj/AppData/Local/Temp/claude/C--Users-ederj-Downloads-odonto/d2ce54a5-be13-4041-a4a6-f24cdb7d9d8b/tasks/**)",
       "Bash(mkdir -p \"/c/Users/ederj/Downloads/odonto/odonto/app/\\(main\\)\" \"/c/Users/ederj/Downloads/odonto/odonto/app/\\(auth\\)\")",
       "Bash(mkdir -p \"/c/Users/ederj/Downloads/odonto/odonto/app/\\(auth\\)/login\" \"/c/Users/ederj/Downloads/odonto/odonto/app/\\(auth\\)/cadastro\")",
-      "PowerShell(Move-Item *)"
+      "PowerShell(Move-Item *)",
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\ederj\\\\Downloads\\\\odonto\\\\odonto\\\\public\\\\image\" -Recurse)",
+      "Bash(Select-Object FullName, Length, LastWriteTime)"
     ]
   }
 }
